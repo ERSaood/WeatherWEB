@@ -81,32 +81,50 @@ const snow_icon = "https://openweathermap.org/img/wn/13d.png";
   },[])
 
   return (
-    <div className='w-screen h-screen flex items-center justify-center bg-[url(/bg.webp)] bg-cover bg-center'>
-      <div className='flex flex-col gap-5 justify-center items-center bg-black/40 text-white px-10 py-8 w-1/3 rounded-2xl'>
-       <h1 className=' heading text-4xl'>Weather App</h1>
-<div className='flex w-full items-center justify-center'>
-<input type="text" ref={inputRef} className='border-l border-t border-b border-white border-l-md outline-none w-[80%] px-5 py-2' placeholder='Enter Your City Here..'/>
-<button onClick={()=>search(inputRef.current.value)} className='w-[20%] py-1.5 cursor-pointer bg-white flex justify-center items-baseline-last text-black rounded-r-md text-3xl'><IoSearch /></button>
+    <div className='min-h-screen w-full bg-[url(/bg.webp)] bg-cover bg-center bg-no-repeat px-4 py-6 sm:px-6 sm:py-10'>
+      <main className='mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-md items-center justify-center sm:min-h-[calc(100vh-5rem)]'>
+        <div className='flex w-full flex-col items-center gap-5 rounded-xl bg-black/40 px-4 py-6 text-white shadow-xl backdrop-blur-sm sm:px-8 sm:py-8'>
+          <h1 className='heading text-center text-3xl sm:text-4xl'>Weather App</h1>
 
-</div>
-<div className='w-full bg-[#0d47a1]/20 space-y-3 px-4 py-4 rounded-md flex flex-col text-white'>
-<div className='flex justify-between w-full'>
-  <h6>{currentDate}</h6>
-  <h6>{currentTime}</h6>
-</div>
-<div className='flex justify-center gap-3 items-center flex-col text-2xl w-full'>
-  <h1> <span className='text-2xl'>{weatherData.location}</span> <span>({weatherData.country})</span></h1>
-  <img className='h-30 w-30' src={weatherData.icon} alt="weather icon" />
-</div>
-<h1 className='w-full text-center text-3xl'><span>Temprature</span><br /> {weatherData.temp}&deg;<span className='text-xl'>C</span></h1>
-    <p className='text-center'>Feels like <br/>{weatherData.feels_like}&deg;C</p>
-    <div className='w-full text-center px-5 py-2 bg-black/50 rounded-md '>
-      Wind Speed {weatherData.wind_speed} m/s
-    </div>
-</div>
-      </div>
+          <div className='flex w-full'>
+            <input
+              type="text"
+              ref={inputRef}
+              className='min-w-0 flex-1 rounded-l-md border border-r-0 border-white bg-transparent px-3 py-2 text-sm outline-none placeholder:text-white/70 sm:px-4 sm:text-base'
+              placeholder='Enter your city...'
+            />
+            <button
+              onClick={() => search(inputRef.current.value)}
+              className='flex h-10 w-11 shrink-0 cursor-pointer items-center justify-center rounded-r-md bg-white text-xl text-black transition hover:bg-white/85 sm:w-12'
+              aria-label='Search city'
+            >
+              <IoSearch />
+            </button>
+          </div>
 
+          <div className='flex w-full flex-col gap-4 rounded-md bg-[#0d47a1]/20 px-3 py-4 text-white sm:px-4'>
+            <div className='flex w-full items-center justify-between gap-3 text-xs sm:text-sm'>
+              <h6>{currentDate}</h6>
+              <h6>{currentTime}</h6>
+            </div>
 
+            <div className='flex w-full flex-col items-center gap-2 text-lg sm:text-xl'>
+              <h2 className='max-w-full break-words text-center'>
+                <span>{weatherData.location}</span> <span>({weatherData.country})</span>
+              </h2>
+              {weatherData.icon && <img className='h-24 w-24 sm:h-28 sm:w-28' src={weatherData.icon} alt="weather icon" />}
+            </div>
+
+            <h2 className='w-full text-center text-3xl sm:text-4xl'>
+              <span>Temperature</span><br /> {weatherData.temp}&deg;<span className='text-xl'>C</span>
+            </h2>
+            <p className='text-center text-sm sm:text-base'>Feels like <br />{weatherData.feels_like}&deg;C</p>
+            <div className='w-full rounded-md bg-black/50 px-3 py-2 text-center text-sm sm:text-base'>
+              Wind Speed {weatherData.wind_speed} m/s
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
   )
 }
